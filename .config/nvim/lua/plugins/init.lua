@@ -43,15 +43,59 @@ return {
 	{"VonHeikemen/lsp-zero.nvim"},
 	{"nvim-telescope/telescope-ui-select.nvim"},
 	{
-		'MeanderingProgrammer/render-markdown.nvim',
-		dependencies = { 'nvim-treesitter/nvim-treesitter', 'echasnovski/mini.nvim' }, -- if you use the mini.nvim suite
-		-- dependencies = { 'nvim-treesitter/nvim-treesitter', 'echasnovski/mini.icons' }, -- if you use standalone mini plugins
-		-- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' }, -- if you prefer nvim-web-devicons
-		---@module 'render-markdown'
-		---@type render.md.UserConfig
-		opts = {},
+	'MeanderingProgrammer/render-markdown.nvim',
+	dependencies = {
+		{
+			'nvim-treesitter/nvim-treesitter',
+			branch = 'main',
+			lazy = false,
+			build = ':TSUpdate',
+			config = function()
+				require('nvim-treesitter').install({ 'markdown', 'markdown_inline', 'lua', 'vim', 'vimdoc' })
+				vim.api.nvim_create_autocmd('FileType', {
+					callback = function(args)
+						pcall(vim.treesitter.start, args.buf)
+					end,
+				})
+			end,
+		},
+		'echasnovski/mini.nvim',
 	},
-	{'akinsho/toggleterm.nvim', version = "*", config = true}
+	---@module 'render-markdown'
+	---@type render.md.UserConfig
+	opts = {},
+},
+{'akinsho/toggleterm.nvim', version = "*", config = true},
+{
+	"3rd/image.nvim",
+	build = false, -- avoids luarocks build errors by using the ImageMagick CLI
+	opts = {
+		processor = "magick_cli",
+		integrations = {
+			--markdown = {
+			--	only_render_image_at_cursor = false, -- keeps rendered diagrams visible when moving away
+			--},
+		},
+	},
+},
+{
+	"3rd/diagram.nvim",
+	dependencies = { "3rd/image.nvim" },
+	ft = { "markdown" },
+	opts = {
+		events = {
+			render_buffer = { "InsertLeave", "BufWinEnter", "TextChanged", "CursorMoved" },
+			clear_buffer = { "BufLeave" },
+		},
+		renderer_options = {
+			mermaid = {
+				background = "transparent",
+				theme = "dark",
+			},
+		},
+	},
+},
+
 
 
 }
