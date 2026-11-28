@@ -7,7 +7,23 @@ vim.keymap.set('v', '<leader>cs', '<CMD>ClaudeCodeSend<CR>', { desc = 'Claude: s
 vim.keymap.set('n', '<leader>ca', '<CMD>ClaudeCodeDiffAccept<CR>', { desc = 'Claude: accept diff' })
 vim.keymap.set('n', '<leader>cd', '<CMD>ClaudeCodeDiffDeny<CR>', { desc = 'Claude: deny diff' })
 
-local ai_group = vim.api.nvim_create_augroup('LobsterAiRemap', { clear = true })
+-- git review (gitsigns + diffview), group <leader>g
+vim.keymap.set('n', ']h', function() require('gitsigns').nav_hunk('next') end, { desc = 'Git: next hunk' })
+vim.keymap.set('n', '[h', function() require('gitsigns').nav_hunk('prev') end, { desc = 'Git: previous hunk' })
+vim.keymap.set('n', '<leader>gp', '<CMD>Gitsigns preview_hunk<CR>', { desc = 'Git: preview hunk' })
+vim.keymap.set('n', '<leader>gs', '<CMD>Gitsigns stage_hunk<CR>', { desc = 'Git: stage hunk' })
+vim.keymap.set('v', '<leader>gs', function()
+	require('gitsigns').stage_hunk({ vim.fn.line('.'), vim.fn.line('v') })
+end, { desc = 'Git: stage selected lines' })
+vim.keymap.set('n', '<leader>gr', '<CMD>Gitsigns reset_hunk<CR>', { desc = 'Git: reset hunk' })
+vim.keymap.set('v', '<leader>gr', function()
+	require('gitsigns').reset_hunk({ vim.fn.line('.'), vim.fn.line('v') })
+end, { desc = 'Git: reset selected lines' })
+vim.keymap.set('n', '<leader>gd', '<CMD>DiffviewOpen<CR>', { desc = 'Git: diff view of all changes' })
+vim.keymap.set('n', '<leader>gh', '<CMD>DiffviewFileHistory %<CR>', { desc = 'Git: history of current file' })
+vim.keymap.set('n', '<leader>gq', '<CMD>DiffviewClose<CR>', { desc = 'Git: close diff view' })
+
+local ai_group =vim.api.nvim_create_augroup('LobsterAiRemap', { clear = true })
 
 -- in oil, send the file under the cursor (same keys as sending a selection)
 vim.api.nvim_create_autocmd('FileType', {
