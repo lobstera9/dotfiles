@@ -40,7 +40,6 @@ return {
 	-- Snippets
 	{ "L3MON4D3/LuaSnip" },
 	{ "rafamadriz/friendly-snippets" },
-	{"VonHeikemen/lsp-zero.nvim"},
 	{"nvim-telescope/telescope-ui-select.nvim"},
 	{
 	'MeanderingProgrammer/render-markdown.nvim',
