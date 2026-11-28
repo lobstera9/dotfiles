@@ -4,4 +4,5 @@ bindkey -v
 alias config='/usr/bin/git --git-dir=$HOME/.dotfiles.git --work-tree=$HOME'
 alias vid='mpv --vo=kitty --profile=sw-fast --vo-kitty-use-shm=yes'
 alias vim='nvim'
+alias py=python3
 
