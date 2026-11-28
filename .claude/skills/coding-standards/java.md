@@ -1,0 +1,15 @@
+# Java
+- Follow Google Java Style unless the project uses another style.
+- Prefer records for data carriers and final fields elsewhere.
+- Constructor injection; no field injection.
+- Use Optional for return values that may be absent, never for fields or parameters.
+- Checked exceptions only for recoverable conditions; wrap low-level exceptions in domain exceptions.
+- try-with-resources for anything closeable.
+- Streams for clear transformations; plain loops when a stream hurts readability.
+- Packages by feature, not by layer, unless the project already layers.
+- prefer functional style programming as much as possible.
+- keep functions as small as possible and perform a single purpose only.
+- functions that may be reuseable can be put inside a utility so that it may be reused across the project.
+- Add documentation over each classes explaining what they do.
+- follow the SOLID principles as much as possible unless not following them makes sense and better.
+- add comments over each functions describing what each function does.
