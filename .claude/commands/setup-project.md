@@ -17,4 +17,5 @@ Notes from me: $ARGUMENTS
 4. Write blueprint/README.md with the answers as the project context.
 5. Create a short project CLAUDE.md at the root if none exists: stack, build/test/lint commands, folders not to touch. Do not repeat the global rules.
 6. Apply the git choice (commit blueprint/ or add it to .gitignore).
-7. Report what you created and suggest the first mode to use.
+7. If the project already has code, offer to run /bootstrap to fill blueprint/ from it.
+8. Report what you created and suggest the first mode to use.
