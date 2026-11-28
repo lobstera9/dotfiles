@@ -26,10 +26,18 @@ New bindings for working with Claude Code. Existing maps are unchanged. All new 
 |---|---|---|
 | t | `<Esc>` | Goes to Claude: one press interrupts, two rewind. Your global `t <Esc>` still applies in toggleterm |
 | t | `<C-q>` | Hide the Claude terminal (like `<leader>at` for toggleterm) |
-| t | `<C-\><C-n>` | Built-in: terminal-normal mode for scrolling and copying, then `<leader>cc` hides it |
+| t | `<C-Space>` | Normal mode for scrolling, searching and copying (`<leader>` maps work here) |
+| n | `<C-Space>` | Back to typing to Claude (same as `i`) |
+| t | `<A-h>` `<A-j>` `<A-k>` `<A-l>` | Jump to the window left / down / up / right; Claude stays open (`<C-h/j/k/l>` are Claude's) |
+| t | `<C-\><C-n>` | Built-in fallback for normal mode, if your terminal sends nothing for `<C-Space>` |
 | n | `q` | snacks default: hide the terminal from terminal-normal mode |
 | t | `<S-CR>` | Plugin default: new line in the prompt |
 | t | `<C-z>` | Plugin default: suspend Neovim |
+
+## Window navigation
+| Mode | Keys | Action |
+|---|---|---|
+| n | `<A-h>` `<A-j>` `<A-k>` `<A-l>` | Same as `<C-w>h/j/k/l`, which still works. In the Claude terminal the same keys jump out, so moving between Claude and your files is one key each way |
 
 ## Git review (`<leader>g`)
 | Mode | Keys | Action | Mnemonic |
@@ -53,3 +61,4 @@ New bindings for working with Claude Code. Existing maps are unchanged. All new 
 - `lua/plugins/git.lua`: gitsigns.nvim (line blame off; git-blame.nvim keeps it) and diffview.nvim
 - `lua/lobster/ai-remap.lua`: all maps above
 - `lua/lobster/ai-autocmds.lua`: auto-reload
+- `lua/plugins/whichkey.lua`: which-key with group labels (`<leader>a/c/g/p`), plus labels for the existing `<leader>at`, `<leader>ps` and `<leader>-`. The labels sit only in which-key; the maps themselves are unchanged

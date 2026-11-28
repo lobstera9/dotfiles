@@ -23,7 +23,13 @@ vim.keymap.set('n', '<leader>gd', '<CMD>DiffviewOpen<CR>', { desc = 'Git: diff v
 vim.keymap.set('n', '<leader>gh', '<CMD>DiffviewFileHistory %<CR>', { desc = 'Git: history of current file' })
 vim.keymap.set('n', '<leader>gq', '<CMD>DiffviewClose<CR>', { desc = 'Git: close diff view' })
 
-local ai_group =vim.api.nvim_create_augroup('LobsterAiRemap', { clear = true })
+-- window navigation: <A-h/j/k/l> as a one-key addition to <C-w>h/j/k/l
+-- (same keys as in the Claude terminal below, so jumping in and out is symmetric)
+for _, dir in ipairs({ 'h', 'j', 'k', 'l' }) do
+	vim.keymap.set('n', '<A-' .. dir .. '>', '<C-w>' .. dir, { desc = 'Go to window ' .. dir })
+end
+
+local ai_group = vim.api.nvim_create_augroup('LobsterAiRemap', { clear = true })
 
 -- in oil, send the file under the cursor (same keys as sending a selection)
 vim.api.nvim_create_autocmd('FileType', {
@@ -36,12 +42,19 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 
 -- inside the Claude terminal only: <Esc> goes to Claude (interrupt / rewind),
--- <C-q> hides the terminal, <C-\><C-n> (built in) enters normal mode
+-- <C-q> hides the terminal, <C-Space> toggles between terminal and normal mode
 vim.api.nvim_create_autocmd('FileType', {
 	group = ai_group,
 	pattern = 'claudecode',
 	callback = function(event)
 		vim.keymap.set('t', '<esc>', '<esc>', { buffer = event.buf, desc = 'Claude: send Esc to Claude' })
 		vim.keymap.set('t', '<C-q>', '<CMD>ClaudeCode<CR>', { buffer = event.buf, desc = 'Claude: hide terminal' })
+		vim.keymap.set('t', '<C-Space>', [[<C-\><C-n>]], { buffer = event.buf, desc = 'Claude: normal mode' })
+		vim.keymap.set('n', '<C-Space>', '<CMD>startinsert<CR>', { buffer = event.buf, desc = 'Claude: back to typing' })
+		-- <A-h/j/k/l> jumps to the window in that direction (<C-h/j/k/l> are taken by Claude)
+		for _, dir in ipairs({ 'h', 'j', 'k', 'l' }) do
+			vim.keymap.set('t', '<A-' .. dir .. '>', [[<C-\><C-n><C-w>]] .. dir,
+				{ buffer = event.buf, desc = 'Claude: go to window ' .. dir })
+		end
 	end,
 })
