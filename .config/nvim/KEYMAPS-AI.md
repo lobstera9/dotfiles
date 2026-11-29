@@ -34,6 +34,17 @@ New bindings for working with Claude Code. Existing maps are unchanged. All new 
 | t | `<S-CR>` | Plugin default: new line in the prompt |
 | t | `<C-z>` | Plugin default: suspend Neovim |
 
+## File tree (neo-tree), from `lua/plugins/tree.lua`
+| Mode | Keys | Action | Mnemonic |
+|---|---|---|---|
+| n | `<leader>e` | Open/close the tree sidebar (left), revealing the current file | **e**xplorer |
+| n | `<leader>E` | File tree in a floating window | capital = variant |
+| n (tree) | `<leader>cs` | Send the file under the cursor to Claude | same as in Oil |
+
+- `-` still opens Oil; neo-tree doesn't take over directory buffers.
+- The tree marks git status and refreshes when files change on disk, so Claude's edits show up live.
+- In the tree, `<Space>` no longer folds folders, so `<leader>` maps work there. Use `<CR>` to open or fold.
+
 ## Window navigation
 | Mode | Keys | Action |
 |---|---|---|

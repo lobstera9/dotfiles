@@ -31,10 +31,10 @@ end
 
 local ai_group = vim.api.nvim_create_augroup('LobsterAiRemap', { clear = true })
 
--- in oil, send the file under the cursor (same keys as sending a selection)
+-- in oil / neo-tree, send the file under the cursor (same keys as sending a selection)
 vim.api.nvim_create_autocmd('FileType', {
 	group = ai_group,
-	pattern = 'oil',
+	pattern = { 'oil', 'neo-tree' },
 	callback = function(event)
 		vim.keymap.set('n', '<leader>cs', '<CMD>ClaudeCodeTreeAdd<CR>',
 			{ buffer = event.buf, desc = 'Claude: send file under cursor' })
