@@ -6,6 +6,11 @@ return {
 		config = function()
 			require("mini.pairs").setup() -- auto-close brackets and quotes in insert mode
 			require("mini.statusline").setup() -- mode, git branch, diagnostics, file info
+			-- notification window, used only for the startup greeting (vim.notify is not replaced)
+			require("mini.notify").setup({
+				lsp_progress = { enable = false },
+				content = { format = function(notif) return notif.msg end }, -- no timestamp prefix
+			})
 			-- add/delete/replace surroundings; gz prefix because `s` is vim's and `gs` is LSP signature help
 			require("mini.surround").setup({
 				mappings = {
