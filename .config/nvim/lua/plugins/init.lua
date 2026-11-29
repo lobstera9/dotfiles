@@ -83,16 +83,24 @@ return {
 	ft = { "markdown" },
 	opts = {
 		events = {
-			render_buffer = { "InsertLeave", "BufWinEnter", "TextChanged", "CursorMoved" },
-			clear_buffer = { "BufLeave" },
+			-- diagram.nvim's own (blocking) render loop is disabled;
+			-- lua/diagram_async.lua drives rendering instead.
+			render_buffer = {},
+			clear_buffer = {},
 		},
 		renderer_options = {
 			mermaid = {
 				background = "transparent",
 				theme = "dark",
+				scale = 1,
+				width = 1200,
 			},
 		},
 	},
+	config = function(_, opts)
+		require("diagram").setup(opts)
+		require("diagram_async").setup(opts.renderer_options)
+	end,
 },
 
 
