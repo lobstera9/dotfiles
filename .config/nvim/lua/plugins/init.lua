@@ -93,7 +93,7 @@ return {
 				background = "transparent",
 				theme = "dark",
 				scale = 1,
-				width = 1200,
+				cli_args = { "--size", "1200" }, -- this mmdc has no --width; --size caps max width/height
 			},
 		},
 	},
