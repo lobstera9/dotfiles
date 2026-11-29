@@ -1,6 +1,11 @@
 {
+  "permissions": {
+    "defaultMode": "plan"
+  },
+  "advisorModel": "opus",
   "theme": "dark",
-	"permissions":{
-			"defaultMode": "plan"
-	}
+  "agentPushNotifEnabled": true,
+  "enabledPlugins": {
+    "cc-plugin-you-should-know@builtin": true
+  }
 }
