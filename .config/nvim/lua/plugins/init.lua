@@ -20,8 +20,8 @@ return {
 	},
 	{ "EdenEast/nightfox.nvim" }, -- lazy
 	{
-		'nvim-telescope/telescope.nvim', tag = '0.1.5',
-		requires = { 'nvim-lua/plenary.nvim' }
+		'nvim-telescope/telescope.nvim', branch = 'master', -- master works with nvim-treesitter's main branch; 0.1.x calls the removed ft_to_lang
+		dependencies = { 'nvim-lua/plenary.nvim' }
 	},
 	{"mfussenegger/nvim-jdtls"},
 	{'nvim-tree/nvim-web-devicons'},
@@ -50,7 +50,7 @@ return {
 			lazy = false,
 			build = ':TSUpdate',
 			config = function()
-				require('nvim-treesitter').install({ 'markdown', 'markdown_inline', 'lua', 'vim', 'vimdoc' })
+				require('nvim-treesitter').install({ 'markdown', 'markdown_inline', 'lua', 'vim', 'vimdoc', 'java', 'rust', 'python' })
 				vim.api.nvim_create_autocmd('FileType', {
 					callback = function(args)
 						pcall(vim.treesitter.start, args.buf)

@@ -18,15 +18,18 @@ local config = {
         vim.fn.expand('~/.local/share/nvim/mason/bin/jdtls'),
         '--jvm-arg=-javaagent:' .. lombok_path, -- Correct way to pass javaagent
     },
-    root_dir = vim.fs.dirname(vim.fs.find({ 'gradlew', '.git', 'mvnw' }, { upward = true })[1]) or vim.fn.getcwd(),
+    -- nvim-jdtls doesn't read vim.lsp.config('*'), so pass the cmp capabilities here
+    capabilities = require('cmp_nvim_lsp').default_capabilities(),
+    -- search upward from this file (not from the cwd) for the project root
+    root_dir = vim.fs.root(0, { 'gradlew', '.git', 'mvnw' }) or vim.fn.getcwd(),
     settings = {
         java = {
             configuration = {
                 runtimes = {
                     -- Optional: Configure Java runtimes if needed
                     {
-                        name = 'JavaSE-21', -- Adjust to your Java version
-                        path = '/usr/lib/jvm/java-21-openjdk-21.0.5.0.11-1.fc39.x86_64', -- Replace with your JDK path
+                        name = 'JavaSE-25', -- Adjust to your Java version
+                        path = '/usr/lib/jvm/java-25-openjdk', -- stable Fedora path, survives JDK updates
                     },
                 },
             },

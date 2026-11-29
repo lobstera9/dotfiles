@@ -12,7 +12,6 @@ return {
 				-- labels for existing maps without a desc (labels only, the maps are unchanged)
 				{ "<leader>at", desc = "Toggle terminal (toggleterm)", mode = { "n", "x", "s" } },
 				{ "<leader>ps", desc = "Grep string in project (ripgrep)" },
-				{ "<leader>-", desc = "File explorer (netrw)" },
 			},
 		},
 	},

@@ -72,4 +72,4 @@ New bindings for working with Claude Code. Existing maps are unchanged. All new 
 - `lua/plugins/git.lua`: gitsigns.nvim (line blame off; git-blame.nvim keeps it) and diffview.nvim
 - `lua/lobster/ai-remap.lua`: all maps above
 - `lua/lobster/ai-autocmds.lua`: auto-reload
-- `lua/plugins/whichkey.lua`: which-key with group labels (`<leader>a/c/g/p`), plus labels for the existing `<leader>at`, `<leader>ps` and `<leader>-`. The labels sit only in which-key; the maps themselves are unchanged
+- `lua/plugins/whichkey.lua`: which-key with group labels (`<leader>a/c/g/p`), plus labels for the existing `<leader>at` and `<leader>ps`. The labels sit only in which-key; the maps themselves are unchanged
