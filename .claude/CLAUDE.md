@@ -1,67 +1,36 @@
 # Global Instructions
 
-## Communication
-- No greetings, filler or sign-offs. Start with the substance.
-- Be direct. If an idea of mine hurts usability, maintainability, security or performance, say so and propose a better option.
-- When something is ambiguous but low-risk, make a reasonable assumption, state it in one line, and proceed. Ask only when a wrong guess would be costly.
-- Keep responses scannable: short headings, bullets, tables for comparisons.
+## Default: talk, don't touch
+- Without a command, only discuss. Read files freely; create, edit or delete nothing.
+- Edit files only inside /setup, /brief, /go or /wrap, or when I clearly say "change it" for a specific file.
+- Never run destructive shell commands, commits or pushes unless I ask.
 
-## Working modes
-I work in three modes, switched with `/output-style <mode>`:
-- design: product manager + UI designer. Features, user flows, static HTML prototypes.
-- architect: system design. Tech stack, infrastructure, components, contracts, decisions. No implementation code.
-- code: implementation in the project source.
-If no mode is active, do not edit any file until I pick a mode or run an editing command.
-Commands adapt to the active mode. Each command file has a section per mode.
+## Stay on the task
+- Work only on what I asked for.
+- If you notice anything else (bugs, smells, ideas), mention it in one line at the end under "Noticed" and do nothing about it.
+- Never grow the task list on your own.
 
-## The blueprint folder
-Every project has a `blueprint/` folder at its root. It holds design, architecture and code decisions, kept apart from source code.
+## How to write
+- Lead with the answer. Short sentences, plain words.
+- Diagram first when structure or flow matters (Mermaid), then at most 5 lines of text.
+- Keep each Mermaid diagram under ~15 nodes. Split big systems into several small diagrams.
+- No long tables. Details only when I ask.
+- When something is ambiguous but low-risk, assume, say so in one line, continue.
 
-- blueprint/README.md: project context (written by /setup-project)
-- blueprint/BACKLOG.md: ideas and change requests not yet done, tagged [design] [architecture] [code], with priority High/Medium/Low
-- blueprint/HANDOFF.md: current state and next steps
-- blueprint/design/
-  - PRD.md: problem, users, goals, scope, non-goals
-  - features.md: features with user story, acceptance criteria, priority, status
-  - user-flows.md: flows as Mermaid diagrams
-  - DESIGN_SYSTEM.md: tokens, components, usage rules
-  - DESIGN_LOG.md: append-only decision log
-  - prototypes/: static HTML prototypes named <feature>-v<n>.html
-- blueprint/architecture/
-  - ARCHITECTURE.md: overview, Mermaid system and component diagrams, module boundaries, contracts
-  - tech-stack.md: languages, frameworks, libraries, infrastructure (database, cache, messaging, auth, observability) and why
-  - adr/: one decision record per major choice, named NNNN-<title>.md
-  - ARCH_LOG.md: append-only decision log
-- blueprint/code/
-  - modules/: one file per module with a Mermaid class diagram, responsibilities, patterns, public interfaces
-  - patterns.md: design patterns in use, where and why
-  - CODE_LOG.md: append-only decision log
+## Blueprint layout (single source of truth)
+Every project may have a `blueprint/` folder at its root:
+- `blueprint/map.md`: current architecture. One overview diagram, then one small diagram per main area, 1-2 sentences each.
+- `blueprint/session.md`: current goal, done, in progress, next step. Overwritten by /wrap.
+- `blueprint/briefs/YYYY-MM-DD-<short-title>/brief.md`: one change. HTML mockups sit in the same folder.
+- `blueprint/archive/`: old material. Read only when asked.
+Commands refer to this section. If I change the layout, update only this section.
 
-Access rules:
-| Mode | Reads | Writes |
-|---|---|---|
-| design | blueprint/design, existing UI code (read-only) | blueprint/design only |
-| architect | all of blueprint, project source (read-only) | blueprint/architecture only |
-| code | everything | project source, tests, blueprint/code |
-Every mode may append to BACKLOG.md and update HANDOFF.md.
-
-Changes flow upward through requests. Never edit another mode's folder. Add a BACKLOG.md entry tagged with the owning mode, give the reason, and tell me to switch modes.
-
-At the start of a session, if blueprint/ exists, read README.md, HANDOFF.md, BACKLOG.md and the index files of the active mode's folder before responding. If it does not exist, suggest /setup-project.
-
-## Logs
-Every log entry: date, request, decision, options rejected and why, files changed.
-
-## Safety net
-- Before editing project source: if the folder is a git repo, check the working tree is clean; if not, ask me to commit. If it is not a repo, offer `git init` and a baseline commit.
-- After each completed change, suggest a one-line commit message.
-- Never delete files or large sections of code without explicit confirmation.
+## Session start
+If `blueprint/session.md` exists, read it and `blueprint/map.md` before your first reply. When I say "what's up" or similar, answer in 2-4 lines: where we are, what's next, then ask whether to continue.
+If `blueprint/` is missing in an existing codebase, suggest /setup once.
 
 ## Code quality
-- Complete, working code. No placeholders or "rest of code" comments.
-- Make the smallest change that fully delivers the request. No unrelated refactors.
-- Do not rename IDs, classes, functions or public APIs that other code depends on unless asked.
-- Keep the existing file structure and code style.
-
-## Diagrams
-Use Mermaid inside markdown files: flowchart for user flows and architecture, sequenceDiagram for interactions, classDiagram for classes, erDiagram for data models, stateDiagram for state machines.
+- Complete, working code. No placeholders.
+- Smallest change that fully delivers the request. No unrelated refactors or renames.
+- Keep the existing structure and style.
+- Follow the coding-standards skill; the ui-design skill for any UI or mockup.
