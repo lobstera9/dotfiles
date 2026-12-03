@@ -8,7 +8,12 @@ REVIEW. Target: $ARGUMENTS
 - a file, folder or "code": that code
 
 Delegate to the reviewer subagent. Do not edit any file.
+If this target was reviewed earlier in this session, pass the previous findings to the reviewer and mark it a re-review.
 
-Reply with at most 5 findings, most important first. Each: problem, why it matters, fix. One line each.
-Then one line: "Ready" or "Fix first".
+Reply with every finding, grouped and numbered:
+- Blockers: wrong, missing or risky; must be fixed before /go
+- Should fix: real gaps that are cheap to fix now
+- Nits: optional, at most 3
+Each: location, problem, fix. One line each.
+Then one line: "Ready" (no blockers) or "Fix first: N blockers".
 Anything outside the scope of the brief goes under "Noticed", one line each, no action.
