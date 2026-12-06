@@ -55,7 +55,7 @@ hl.animation({
 })
 hl.animation({
     leaf = "border",
-    enabled = true,
+    enabled = false,
     speed = 10,
     bezier = "default",
 })
